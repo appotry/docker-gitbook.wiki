@@ -15,3 +15,39 @@ Welcome to the docker-gitbook wiki!
     *   存在 `~/.gitbook/versions/X.X.X/` 目录中
         
     *   使用下载的版本运行
+
+
+## 报错
+
+Q: [429:429:0518/215930.122250:ERROR:zygote_host_impl_linux.cc(90)] Running as root without --no-sandbox is not supported.
+
+A:
+这是 Chrome/Chromium/QtWebEngine 的通病：以 root 身份运行时，必须手动禁用 sandbox。
+
+
+可以直接docker run时设置环境变量
+
+```bash
+docker run -ti --name="gitbook-builder" \
+  -v "$PWD:/gitbook" \
+  -e QTWEBENGINE_DISABLE_SANDBOX=1 \
+  bloodstar/gitbook-builder \
+  /bin/bash
+```
+
+或者进入容器之后运行
+`export QTWEBENGINE_DISABLE_SANDBOX=1`
+
+然后再容器中运行 
+```
+cd /gitbook
+gitbook install
+gitbook pdf .
+```
+
+还可以在dockerfile中设置
+
+```dockerfile
+# 设置 PDF 生成时所需环境变量
+ENV QTWEBENGINE_DISABLE_SANDBOX=1
+```
