@@ -1,5 +1,11 @@
 Welcome to the docker-gitbook wiki!
 
+## gitbook 社区维护版
+
+> 下面包大部分插件兼容gitbook，很容易迁移
+
+https://github.com/honkit/honkit
+
 ## gitbook-cli 的行为设计
 
 `gitbook-cli` 在运行时的顺序如下：
